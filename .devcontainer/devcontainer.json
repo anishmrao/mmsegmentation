@@ -1,0 +1,32 @@
+{
+    "name": "mmseg-dev",
+  
+    "image": "mmseg:latest",
+  
+    "workspaceFolder": "/workspace",
+  
+    "workspaceMount": "source=${localWorkspaceFolder},target=/workspace,type=bind",
+  
+    "runArgs": [
+      "--gpus=all",
+      "--ipc=host",
+      "--shm-size=32g",
+      "--privileged"
+    ],
+  
+    "shutdownAction": "none",
+  
+    "containerEnv": {
+      "PYTHONUNBUFFERED": "1"
+    },
+  
+    "customizations": {
+      "vscode": {
+        "extensions": [
+          "ms-python.python",
+          "ms-python.vscode-pylance",
+          "ms-toolsai.jupyter"
+        ]
+      }
+    }
+  }
